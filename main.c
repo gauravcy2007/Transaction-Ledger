@@ -31,16 +31,12 @@ int main(void) {
         printf("4 = EXIT\n");
         printf("Choice: ");
 
-        if (scanf("%d", &option) != 1) {
-            clear_input_buffer();
-            printf("Invalid input! Please enter a number.\n");
-            continue;
-        }
-        clear_input_buffer(); // Consume leftover '\n'
+        scanf("%d", &option);
+        clear_input_buffer();
 
         switch (option) {
             case 1:
-                new_trxn(&head); // Pass address of head
+                new_trxn(&head);
                 break;
             case 2:
                 printf("Enter the account ID (5 characters): ");
@@ -85,7 +81,7 @@ void new_trxn(trxn_node **head) {
     printf("Enter 1 for credit or 0 for debit: ");
     scanf("%d", &data);
     clear_input_buffer();
-    temp->trxn_type = (data != 0);
+    temp->trxn_type = data;
 
     printf("Enter trxn amount: ");
     scanf("%d", &data);
